@@ -20,3 +20,8 @@ diff-formatter = ":git"
 diff-editor = ["nvim", "-c", "HunkDiffEditor $left $right $output"]
 # Don't inject the JJ-INSTRUCTIONS buffer into the diff editor.
 diff-instructions = false
+
+[git]
+# Keep local-only commits when fetching from a remote that is behind the local
+# history (e.g. after switching remotes); fetch would otherwise abandon them.
+abandon-unreachable-commits = false
