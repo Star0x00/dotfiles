@@ -22,55 +22,55 @@
     {
       "type": "command",
       "key": "󰀄 USER",
-      "keyColor": "#ccccff",
+      "keyColor": "bright_magenta",
       "text": "echo $USER@$(hostnamectl hostname)"
     },
     {
       "type": "os",
       "key": "󰣛 OS",
-      "keyColor": "#c9cfff",
+      "keyColor": "bright_magenta",
       "format": "{name} {version-id}"
     },
     {
       "type": "command",
       "key": "󰌽 KER",
-      "keyColor": "#c6d2ff",
+      "keyColor": "bright_magenta",
       "text": "echo $(uname -r | cut -d- -f1) $(uname -m)"
     },
     {
       "type": "cpu",
       "key": "󰻠 CPU",
-      "keyColor": "#c8d1ff",
+      "keyColor": "bright_magenta",
       "format": "{name}"
     },
     {
       "type": "gpu",
       "key": "󰢮 GPU",
-      "keyColor": "#c8d1ff",
+      "keyColor": "bright_magenta",
       "format": "{name}"
     },
     {
       "type": "uptime",
-      "keyColor": "#bedcff",
+      "keyColor": "bright_magenta",
       "key": "󰥔 UP"
     },
     {
       "type": "memory",
       "key": "󰍛 RAM",
-      "keyColor": "#bddeff",
+      "keyColor": "bright_magenta",
       "format": "{used} / {total} ({percentage})"
     },
     {
       "type": "disk",
       "folders": "/var",
       "key": "󰋊 SSD",
-      "keyColor": "#bde0fe",
+      "keyColor": "bright_magenta",
       "format": "{size-used} / {size-total} ({size-percentage})"
     },
     {
       "type": "localip",
       "key": "󰩠 IP",
-      "keyColor": "#bde0fe",
+      "keyColor": "bright_magenta",
       "format": "{ipv4}"
     },
     {
@@ -80,7 +80,7 @@
     {
       "type": "command",
       "key": "󰉾",
-      "keyColor": "#bde0fe",
+      "keyColor": "bright_magenta",
       "text": "python3 ~/.config/fastfetch/quote.py"
     },
     "break"
