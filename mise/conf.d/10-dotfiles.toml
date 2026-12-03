@@ -10,6 +10,7 @@
 "~/.config/ghostty/config" = "~/dotfiles/ghostty/config"
 "~/.config/ghostty/gtk.css" = "~/dotfiles/ghostty/gtk.css"
 "~/.config/hypr" = "~/dotfiles/hypr"
+"~/.config/fastfetch" = "~/dotfiles/fastfetch"
 "~/.config/jj/config.toml" = "~/dotfiles/jj/config.toml"
 "~/.config/mimeapps.list" = "~/dotfiles/mimeapps.list"
 
