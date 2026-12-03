@@ -4,15 +4,15 @@
 command = bash
 shell-integration-features = no-cursor, ssh-terminfo
 
-theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+theme = light:Ayu Light,dark:Ayu
 
 # Font (monospace + CJK fallback), sized up for readability
 # NOTE: ghostty's font-family does NOT split on comma — repeat the key to
 # build the fallback chain (there is no font-family-fallback key).
-# font-family = Iosevka Star Term
-font-family = Iosevka Star Fixed
-font-family = HarmonyOS Sans SC
-font-size = 16
+font-family = Ioskeley Mono Term
+# font-family = Iosevka Star Fixed
+font-family = Maple Mono NF CN
+font-size = 14
 
 # Appearance
 # NOTE: keep this at 1 (opaque) so Ghostty keeps the GTK window's solid
