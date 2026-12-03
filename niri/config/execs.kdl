@@ -10,5 +10,8 @@ spawn-at-startup "sh" "-c" "wl-paste --type text --watch cliphist store"
 // spawn-at-startup "sh" "-c" "/usr/libexec/polkit-gnome-authentication-agent-1"
 // spawn-at-startup "sh" "-c" "wl-clip-persist --clipboard regular"
 spawn-at-startup "awww-daemon"
+// vicinae has no explicit light/dark setting: it picks the theme slot matching
+// Qt's colorScheme. qt6ct reports none, so niri launches it against the desktop
+// portal instead, which appearance.py feeds via org.gnome.desktop.interface.
 spawn-sh-at-startup "vicinae server"
 spawn-at-startup "flatpak" "run" "com.github.wwmm.easyeffects" "--service-mode"

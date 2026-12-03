@@ -98,6 +98,7 @@ window-rule {
     match app-id="dev.noctalia.Noctalia"
     match app-id="io.github.Faugus.faugus-launcher"
     match app-id="com.github.wwmm.easyeffects"
+    match app-id="dev.noctalia.luciole"
 
     match app-id="firefox$" title="^Picture-in-Picture$"
 

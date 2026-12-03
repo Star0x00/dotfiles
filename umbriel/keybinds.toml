@@ -72,7 +72,7 @@
 "Mod+Page_Down" = "workspace-next"
 
 # Screenshots (niri binds)
-"Print" = 'spawn:sh -c "grim -g \"$(slurp)\" - | satty --filename -"'
+"Print" = 'spawn:sh -c "geom=$(slurp) || exit 0; grim -g \"$geom\" - | satty --filename -"'
 "Alt+Print" = 'spawn:sh -c "grim - | satty --filename -"'
 
 # Scratchpads. Terminal is ghostty, toggled only with Mod+Grave.

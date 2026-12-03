@@ -10,7 +10,7 @@ binds {
     Mod+Shift+Slash     { show-hotkey-overlay; }
     Mod+Q               { close-window; }
     Mod+Return          { spawn "ghostty"; }
-    Mod+E               { spawn "nautilus"; }
+    Mod+E               { spawn "luciole"; }
     // Mod+Space           { spawn "noctalia msg panel-toggle launcher"; }
     Mod+F               { fullscreen-window; }
     Mod+M               { maximize-column; }
@@ -28,9 +28,9 @@ binds {
     Mod+2               { focus-workspace "code"; }
     Mod+3               { focus-workspace "chat"; }
     Mod+Tab             { toggle-overview; }
-    Print               { spawn "sh" "-c" "grim -g \"$(slurp)\" - | satty --filename -"; }
-    Alt+Print           { spawn "sh" "-c" "grim - | satty --filename -"; }
-    Ctrl+Print          { screenshot-window write-to-disk=true; }
+    Print               { spawn "noctalia" "msg" "screenshot-region"; }
+    Alt+Print           { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+    Ctrl+Print          { spawn "noctalia" "msg" "screenshot-window"; }
     Mod+Space           { spawn-sh "vicinae toggle"; }
     // noctalia
     // Mod+Space           { spawn-sh "noctalia msg panel-toggle launcher"; }
