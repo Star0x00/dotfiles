@@ -1,0 +1,216 @@
+// Workspaces
+workspace "Browser"
+workspace "Code"
+workspace "Chat"
+workspace "Game"
+
+// -----------------------------------------------------------------------------
+// Global Aesthetics (Apply to ALL windows)
+// -----------------------------------------------------------------------------
+window-rule {
+    geometry-corner-radius 5
+    clip-to-geometry true
+    open-floating false
+    background-effect {
+        blur true
+        xray true
+    }
+    default-window-height { proportion 1.0; }
+    default-column-width { proportion 1.0; }
+}
+
+blur {
+    // passes = quality (more passes = smoother, but costs GPU).
+    // offset = blur radius; larger = stronger frost.
+    // With window opacity at 0.9 the wallpaper still reads through, so the
+    // blur has to be wide (12) and the grain low (0.02) to avoid visible
+    // banding/ripples; saturation 1.1 compensates the washed-out look that
+    // compositing a translucent surface gives.
+    passes 3
+    offset 12
+    noise 0.02
+    saturation 1.1
+}
+
+// -----------------------------------------------------------------------------
+// Layer Rules
+// -----------------------------------------------------------------------------
+// Set the overview wallpaper on the backdrop.
+layer-rule {
+  match namespace="^noctalia-backdrop"
+  place-within-backdrop true
+}
+
+layer-rule {
+  match namespace="noctalia-bar-default$"
+  background-effect {
+    blur true
+  }
+}
+
+
+// -----------------------------------------------------------------------------
+// Floating Rules
+// -----------------------------------------------------------------------------
+
+// General Floating
+window-rule {
+    // System & UI Dialogs
+    match title="^(file_progress)$"
+    match title="^(confirm)$"
+    match title="^(dialog)$"
+    match title="^(download)$"
+    match title="^(notification )$"
+    match title="^(error)$"
+    match title="^(splash)$"
+    match title="^(nwg-look)$"
+    match title="^(confirmreset)$"
+    match title="^(Delete profile)$"
+    match title="^File Operation Progress$"
+    match title="^Confirm to replace files$"
+    match title="^KDE Connect URL handler$"
+    match title="^Godot$"
+
+    // File Pickers & Common Dialogs
+    match title="^(Open File)(.*)$"
+    match title="^(Select a File)(.*)$"
+    match title="^(Choose wallpaper)(.*)$"
+    match title="^(Open Folder)(.*)$"
+    match title="^(Save As)(.*)$"
+    match title="^(Library)(.*)$"
+    match title="^(File Upload)(.*)$"
+
+    // Integrations
+    match title="^(hyprland-share-picker)$"
+    match title="^(.*)-Google$"
+    match title="^(.*)System Update$"
+    match title="(.*) - Google (.*) - (.*)"
+
+    // App Specific Floating
+    match title="^satty$"
+    match app-id="^xdm-app$"
+    match app-id="^com.gabm.satty$"
+    match app-id="^org.qbittorrent.qBittorrent$"
+    match app-id="^org.videolan.VLC$"
+    match app-id="^org.pulseaudio.pavucontrol$"
+    match app-id="^net.davidotek.pupgui2$"
+    match app-id="^com.github.th_ch.youtube_music$"
+    match app-id="dev.noctalia.Noctalia"
+    match app-id="io.github.Faugus.faugus-launcher"
+    match app-id="com.github.wwmm.easyeffects"
+
+    match app-id="firefox$" title="^Picture-in-Picture$"
+
+    open-floating true
+    default-column-width { proportion 0.75; }
+    default-window-height { fixed 1000; }
+
+}
+
+// Floating with specific geometry
+window-rule {
+    match app-id="^QQ$"
+    match app-id="^Throne$"
+    match title="^图片查看器$"
+    match title="^群聊的聊天记录$"
+
+    open-floating true
+    default-column-width { proportion 0.75; }
+    default-window-height { fixed 1000; }
+    open-maximized false
+}
+
+window-rule {
+    match app-id="^com.ayugram.desktop$" title="^Media viewer$"
+
+    open-floating true
+    default-column-width { proportion 0.5; }
+    default-window-height { fixed 500; }
+    open-maximized false
+}
+
+window-rule {
+    match app-id="steam" title="^notificationtoasts_\\d+_desktop$"
+    match app-id="com.viber.Viber" title="^notificationtoasts_\\d+_desktop$"
+    open-floating true
+    open-focused false
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+}
+
+// -----------------------------------------------------------------------------
+// Window States (Fullscreen)
+// -----------------------------------------------------------------------------
+
+window-rule {
+    match app-id="mpv$"
+    open-fullscreen true
+}
+
+// -----------------------------------------------------------------------------
+// Workspace Assignments & App Specifics
+// -----------------------------------------------------------------------------
+
+// Workspace: Browser
+window-rule {
+    match app-id="firefox-bin$"
+    match app-id="org.mozilla.firefox$"
+    match app-id="google-chrome$"
+    open-on-workspace "browser"
+    default-column-width { proportion 1.0; }
+}
+
+// Workspace: Code
+window-rule {
+    match app-id="kitty$"
+    match app-id="foot$"
+    match app-id="com.mitchellh.ghostty$"
+    match app-id="neovide$"
+    match app-id="emacs$"
+
+    draw-border-with-background false
+    open-floating false
+    default-column-width { proportion 0.8; }
+    open-on-workspace "Code"
+    // Transparency + blur live here, not in ghostty: with ghostty's own
+    // background-opacity < 1 the GTK window has no solid background, so the
+    // frame where a new tab reparents the widget renders fully transparent
+    // (the "flash"). An opaque window + compositor opacity/blur avoids it.
+    //
+    // 0.9 (not 0.78): niri's opacity applies to the whole surface, text
+    // glyphs included, so lower values read as grey mush over the blurred
+    // wallpaper. Terminals must also keep their own opacity at 1 (see
+    // kitty.conf) or the two alphas multiply.
+    // opacity 0.9
+    background-effect {
+        blur true
+        // Blur the wallpaper only (skip windows behind) so a terminal over a
+        // browser doesn't smear its content.
+        xray true
+        // Override the global blur grain/saturation per window: a touch less
+        // dither than global, neutral colors.
+        noise 0.02
+        saturation 1.1
+    }
+}
+
+window-rule {
+    match app-id="Postman$"
+    match app-id="^obsidian$"
+    open-on-workspace "Code"
+}
+
+// Workspace: Chat
+window-rule {
+    match app-id="^vesktop$"
+    match app-id="^org.telegram.desktop$"
+    match app-id="^com.ayugram.desktop$"
+
+    default-column-width { proportion 0.5; }
+    open-on-workspace "Chat"
+}
+
+window-rule {
+  match app-id="^steam_app_0$"
+  open-fullscreen true
+  open-on-workspace "Game"
+}

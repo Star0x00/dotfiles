@@ -1,0 +1,48 @@
+# Fonts installed by `mise run install-fonts` into ~/.local/share/fonts.
+#
+# Each family gets its own directory there, so adding one is a matter of pointing
+# at an archive and saying which members to take:
+#
+#   [fonts.<Family>]
+#   url   = "https://…/family.zip"   archive to pull from   ┐ one of these two
+#   files = ["https://…/x.ttf"]      plain file URLs instead ┘
+#   globs = ["dir/*.ttf"]            which members to take from the archive,
+#                                    path.Match patterns, e.g. "SarasaMonoTC/*.ttf"
+#                                    (`**` also crosses directories), so
+#                                    "**/*.ttf" takes every ttf at any depth
+#   dest  = "Family"                 directory name, defaults to the family name
+#
+# Zip archives are read with HTTP range requests, so only the wanted members are
+# transferred. Anything else (.rar, .7z, .tar.*) has no readable index over the
+# wire: the whole archive is downloaded and unpacked with `unar`, which is how
+# the HarmonyOS Sans rar below is handled (needs the `unar` package).
+#
+# The whole matching set is copied over as a unit; there is no per-file list to
+# maintain. `mise run install-fonts -- -force` downloads again, and
+# `-only Family,...` limits a run to some families.
+
+[fonts.HarmonyOSSans]
+url   = "https://developer.huawei.com/Enexport/sites/default/images/download/next/HarmonyOS-Sans.rar"
+globs = ["**/*.ttf"]
+
+[fonts.IosevkaStar]
+url   = "https://github.com/Star0x00/Iosevka-Star/releases/download/v0.1.0/Iosevka-Star-Fixed-v0.1.0.zip"
+globs = ["*.ttf"]
+
+[fonts.SymbolsNerdFont]
+# Fedora ships no standalone Symbols Nerd Font package (kitty only bundles a copy
+# under /usr/lib64/kitty/fonts, not exposed to fontconfig). Cascadia NF is the
+# only nerd-patched family in the repos. Take the upstream symbols-only release.
+url   = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.zip"
+globs = ["*.ttf"]
+dest  = "SymbolsNerdFont"
+
+[fonts.MapleMonoCN]
+url   = "https://github.com/subframe7536/maple-font/releases/download/v8.0-beta.3/MapleMono-NF-CN-unhinted.zip"
+globs = [
+  "MapleMono-NF-CN-Regular.ttf",
+  "MapleMono-NF-CN-Italic.ttf",
+  "MapleMono-NF-CN-Bold.ttf",
+  "MapleMono-NF-CN-BoldItalic.ttf",
+]
+dest  = "MapleMonoCN"

@@ -1,0 +1,21 @@
+# Managed via dotfiles: ~/.ssh/config is a symlink to this file
+# (mise bootstrap dotfiles).
+#
+# GitHub over port 443: port 22 is blocked on a lot of networks, and 443 is
+# almost never filtered. ssh.github.com:443 is the same SSH service, so
+# `git clone git@github.com:...` works unchanged. On the first connection ssh
+# asks about [ssh.github.com]:443 — that is this entry, accept it.
+Host github.com
+    HostName ssh.github.com
+    Port 443
+    User git
+
+Host gist.github.com
+    HostName ssh.github.com
+    Port 443
+    User git
+
+Host *
+    AddKeysToAgent yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 3

@@ -1,0 +1,52 @@
+[tools]
+pi = "latest"
+"github:neovim/neovim" = "latest"
+
+# ---- CLI / editors ----
+zmx = "latest"
+jq = "latest"
+ripgrep = "latest"
+fd = "latest"
+fzf = "latest"
+zoxide = "latest"
+bat = "latest"
+gh = "latest"
+yazi = "latest"
+just = "latest"
+pandoc = "latest"
+fastfetch = "latest"
+btop = "latest"
+starship = "latest"
+zig = "latest"
+uv = "latest"
+typst = "latest"
+tree-sitter = "latest"
+clang = "latest"
+go = "latest"
+rust = "latest"
+"github:numtide/treefmt" = "latest"
+# ---- LSPs ----
+zls = "latest"
+lua-language-server = "latest"
+"github:docker/docker-language-server" = "latest"
+tinymist = "latest"
+stylua = "latest"
+"github:clangd/clangd" = "latest"
+clang-format = "latest"
+
+npm = "latest"
+tealdeer = "latest"
+eza = "latest"
+lazygit = "latest"
+pnpm = "latest"
+jujutsu = "latest"
+delta = "latest"
+"github:exercism/cli" = "latest"
+glow = "latest"
+
+# ---- runtimes / toolchains ----
+node = "latest"
+
+[tools."github:HalFrgrd/flyline"]
+version = "latest"
+rename_exe = "libflyline.so"

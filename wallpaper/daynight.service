@@ -1,0 +1,19 @@
+[Unit]
+Description=Keep the wallpaper and light/dark appearance on the schedule (07:00 light, 18:00 dark)
+Documentation=man:awww(1) man:gsettings(1)
+# One process owns both the schedule and the switching, so no timer unit has to
+# repeat the times: SCHEDULE in daynight.py is the whole schedule. The two
+# helpers (wallpaper.py for awww, appearance.py for gsettings) sit next to it.
+# The awww daemon itself is started by niri at login; WAYLAND_DISPLAY and
+# XDG_RUNTIME_DIR come from the user manager (imported by niri-session).
+
+[Service]
+Type=simple
+# uv runs daynight.py (see its shebang); the user manager's PATH has no mise shims.
+Environment=PATH=%h/.local/share/mise/shims:%h/.local/bin:/usr/local/bin:/usr/bin:/usr/local/sbin
+ExecStart=%h/.config/systemd/user/wallpaper/daynight.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

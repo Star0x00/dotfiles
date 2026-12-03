@@ -1,0 +1,46 @@
+/*
+██╗  ██╗███████╗██╗   ██╗██████╗ ██╗███╗   ██╗██████╗ ███████╗
+██║ ██╔╝██╔════╝╚██╗ ██╔╝██╔══██╗██║████╗  ██║██╔══██╗██╔════╝
+█████╔╝ █████╗   ╚████╔╝ ██████╔╝██║██╔██╗ ██║██║  ██║███████╗
+██╔═██╗ ██╔══╝    ╚██╔╝  ██╔══██╗██║██║╚██╗██║██║  ██║╚════██║
+██║  ██╗███████╗   ██║   ██████╔╝██║██║ ╚████║██████╔╝███████║
+╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═════╝ ╚═╝╚═╝  ╚═══╝╚═════╝ ╚══════╝
+*/
+binds {
+    Mod+Shift+Slash     { show-hotkey-overlay; }
+    Mod+Q               { close-window; }
+    Mod+Return          { spawn "ghostty"; }
+    Mod+E               { spawn "nautilus"; }
+    // Mod+Space           { spawn "noctalia msg panel-toggle launcher"; }
+    Mod+F               { fullscreen-window; }
+    Mod+M               { maximize-column; }
+    Mod+T               { toggle-window-floating; }
+    Mod+Left            { focus-column-left; }
+    Mod+Right           { focus-column-right; }
+    Mod+Up              { focus-workspace-up; }
+    Mod+Down            { focus-workspace-down; }
+    Mod+Shift+Left      { move-column-left; }
+    Mod+Shift+Right     { move-column-right; }
+    Mod+Shift+Up        { move-column-to-workspace-up; }
+    Mod+Shift+Down      { move-column-to-workspace-down; }
+    Mod+R               { switch-preset-column-width; }
+    Mod+1               { focus-workspace "browser"; }
+    Mod+2               { focus-workspace "code"; }
+    Mod+3               { focus-workspace "chat"; }
+    Mod+Tab             { toggle-overview; }
+    Print               { spawn "sh" "-c" "grim -g \"$(slurp)\" - | satty --filename -"; }
+    Alt+Print           { spawn "sh" "-c" "grim - | satty --filename -"; }
+    Ctrl+Print          { screenshot-window write-to-disk=true; }
+    Mod+Space           { spawn-sh "vicinae toggle"; }
+    // noctalia
+    // Mod+Space           { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+V               { spawn "vicinae" "vicinae://launch/clipboard/history"; }
+    Mod+L               { spawn "vicinae" "vicinae://launch/power/lock"; }
+    // Window navigation (vim-style)
+    Mod+J               { focus-window-down; }
+    Mod+K               { focus-window-up; }
+    Mod+Shift+J         { move-window-down; }
+    Mod+Shift+K         { move-window-up; }
+    // Quick terminal (scratchpad)
+    Mod+Grave           { spawn-sh "ghostty +toggle-quick-terminal"; }
+}

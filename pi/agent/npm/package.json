@@ -1,0 +1,7 @@
+{
+  "name": "pi-extensions",
+  "private": true,
+  "dependencies": {
+    "@quandev104/pi-style": "^0.5.20"
+  }
+}
