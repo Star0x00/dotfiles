@@ -2,6 +2,7 @@
   "name": "pi-extensions",
   "private": true,
   "dependencies": {
-    "@quandev104/pi-style": "^0.5.20"
+    "@zhcsyncer/pi-glance": "^0.9.3",
+    "@zhcsyncer/pi-tool-display-intent": "^0.10.1"
   }
 }

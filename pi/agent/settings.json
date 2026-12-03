@@ -1,10 +1,11 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "deepseek",
   "defaultModel": "deepseek-flash",
   "defaultThinkingLevel": "low",
   "packages": [
-    "npm:@quandev104/pi-style"
+    "npm:@zhcsyncer/pi-glance",
+    "npm:@zhcsyncer/pi-tool-display-intent"
   ],
   "piStyle": {
     "preset": "full",
@@ -65,6 +66,9 @@
     "autoResize": true
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@quandev104/pi-style\",\"scope\":\"user\"}": "0.5.20"
+    "{\"source\":\"npm:@quandev104/pi-style\",\"scope\":\"user\"}": "0.5.20",
+    "{\"source\":\"npm:@zhcsyncer/pi-tool-display-intent\",\"scope\":\"user\"}": "0.10.1",
+    "{\"source\":\"npm:@zhcsyncer/pi-glance\",\"scope\":\"user\"}": "0.9.3",
+    "{\"source\":\"npm:pi-tool-display\",\"scope\":\"user\"}": "0.5.0"
   }
 }
