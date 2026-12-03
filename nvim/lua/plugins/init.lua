@@ -12,6 +12,7 @@
 
 vim.pack.add {
   'https://github.com/catppuccin/nvim',
+  'https://github.com/Shatur/neovim-ayu',
   { src = 'https://github.com/rose-pine/neovim', name = 'rose-pine' },
   'https://github.com/nvim-mini/mini.nvim',
   'https://github.com/rafamadriz/friendly-snippets',
