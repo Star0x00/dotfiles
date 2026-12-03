@@ -11,6 +11,11 @@
 #                                    (`**` also crosses directories), so
 #                                    "**/*.ttf" takes every ttf at any depth
 #   dest  = "Family"                 directory name, defaults to the family name
+#   strip = 0                        keep the archive's directories under `dest`
+#                                    instead of flattening to the base name:
+#                                    strip = 1 drops one leading segment, so
+#                                    "Normal/Hinted/x.ttf" becomes "Hinted/x.ttf".
+#                                    Omitted means flatten ("x.ttf").
 #
 # Zip archives are read with HTTP range requests, so only the wanted members are
 # transferred. Anything else (.rar, .7z, .tar.*) has no readable index over the
@@ -28,6 +33,14 @@ globs = ["**/*.ttf"]
 [fonts.IosevkaStar]
 url   = "https://github.com/Star0x00/Iosevka-Star/releases/download/v0.1.0/Iosevka-Star-Fixed-v0.1.0.zip"
 globs = ["*.ttf"]
+
+[fonts.IoskeleyMonoTerm]
+# The zip holds Hinted and Unhinted builds of every face under the same file
+# names, so the globs have to pick one directory: both variants in one folder
+# would overwrite each other and be reinstalled on every run. Only the Normal
+# width is taken; SemiCondensed is the same family at 87% width.
+url   = "https://github.com/ahatem/IoskeleyMono/releases/download/v2.2.0/IoskeleyMono-Term.zip"
+globs = ["Normal/Hinted/*.ttf"]
 
 [fonts.SymbolsNerdFont]
 # Fedora ships no standalone Symbols Nerd Font package (kitty only bundles a copy

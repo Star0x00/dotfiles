@@ -65,6 +65,7 @@ class Family:
     globs: list[str] = field(default_factory=list)  # archive members to take
     files: list[str] = field(default_factory=list)  # direct file URLs
     dest: str = ""  # directory under the font root, default family name
+    strip: int | None = None  # leading archive path segments to drop, None flattens
 
     def destination(self, name: str) -> str:
         return self.dest or name
@@ -157,10 +158,17 @@ def _install_family(name: str, f: Family, root: str, state_dir: str, force: bool
 
         print(f"{name:<16} installing {len(todo)}/{len(remotes_)} files into {dest}")
         added = 0
-        for r in todo:
-            written = install(dest, r)
-            print(f"  {r.entry.name:<26} {size(written)}")
-            added += 1
+        # Downloads are staged next to the font root, not inside it: fontconfig
+        # indexes every file that holds font data, so a half-written font left in
+        # the destination by a killed run would be picked up as a bogus family.
+        out_stage = tempfile.mkdtemp(prefix=".fonts-stage-", dir=os.path.dirname(os.path.abspath(root)))
+        try:
+            for r in todo:
+                written = install(dest, out_stage, r)
+                print(f"  {r.entry.name:<26} {size(written)}")
+                added += 1
+        finally:
+            shutil.rmtree(out_stage, ignore_errors=True)
         write_state(state_path, spec, remotes_)
         return added, dest
 
@@ -182,10 +190,11 @@ def zip_remotes(f: Family) -> list[Remote]:
     out: list[Remote] = []
     for info in zf.infolist():
         if match_any(f.globs, info.filename):
-            out.append(Remote(Entry(posix_base(info.filename), info.file_size), lambda i=info: zf.open(i)))
+            name = member_name(info.filename, f.strip)
+            out.append(Remote(Entry(name, info.file_size), lambda i=info: zf.open(i)))
     if not out:
         raise RuntimeError(f"{f.url}: no member matches {' or '.join(f.globs)}")
-    return out
+    return dedupe(f.url, out)
 
 
 def unpacked_remotes(f: Family, stage: str) -> list[Remote]:
@@ -208,8 +217,22 @@ def unpacked_remotes(f: Family, stage: str) -> list[Remote]:
         path = os.path.join(out_dir, *member.split("/"))
         if not os.path.isfile(path):
             raise RuntimeError(f"{f.url}: {member} missing after extraction")
-        out.append(Remote(Entry(posix_base(member), member_size), lambda p=path: open(p, "rb")))
-    return out
+        name = member_name(member, f.strip)
+        out.append(Remote(Entry(name, member_size), lambda p=path: open(p, "rb")))
+    return dedupe(f.url, out)
+
+
+def dedupe(url: str, remotes_: list[Remote]) -> list[Remote]:
+    """Members land under their base name, so two archive members sharing one
+    name would overwrite each other and keep the family permanently stale."""
+    kept: dict[str, Remote] = {}
+    for r in remotes_:
+        prev = kept.get(r.entry.name)
+        if prev is None:
+            kept[r.entry.name] = r
+        elif prev.entry.size != r.entry.size:
+            raise RuntimeError(f"{url}: {r.entry.name} appears more than once; narrow globs to one directory")
+    return list(kept.values())
 
 
 def download(url: str, path: str) -> None:
@@ -250,12 +273,14 @@ def extract_archive(url: str, archive: str, out_dir: str) -> None:
         raise RuntimeError(f"unar: exit {proc.returncode}: {(proc.stderr or proc.stdout).strip()}")
 
 
-def install(dest: str, r: Remote) -> int:
+def install(dest: str, stage: str, r: Remote) -> int:
     """Write one file through a temp file: the rename is what publishes it, so
     fontconfig never sees a half-written font. Returns the bytes written."""
+    target = os.path.join(dest, *r.entry.name.split("/"))
+    os.makedirs(os.path.dirname(target), mode=0o755, exist_ok=True)
     rc = r.open()
     try:
-        fd, tmp = tempfile.mkstemp(dir=dest, prefix="." + r.entry.name + ".")
+        fd, tmp = tempfile.mkstemp(dir=stage, prefix=posix_base(r.entry.name) + ".")
         try:
             written = 0
             with os.fdopen(fd, "wb") as out:
@@ -265,7 +290,7 @@ def install(dest: str, r: Remote) -> int:
             if r.entry.size > 0 and written != r.entry.size:
                 raise RuntimeError(f"{r.entry.name}: got {written} bytes, want {r.entry.size}")
             os.chmod(tmp, 0o644)
-            os.replace(tmp, os.path.join(dest, r.entry.name))
+            os.replace(tmp, target)
         except BaseException:
             with contextlib.suppress(OSError):
                 os.unlink(tmp)
@@ -346,6 +371,7 @@ def load(path: str) -> dict[str, Family]:
             globs=list(spec.get("globs", [])),
             files=list(spec.get("files", [])),
             dest=spec.get("dest", ""),
+            strip=spec.get("strip"),
         )
         if not f.url and not f.files:
             raise RuntimeError(f"fonts.{name}: needs url or files")
@@ -353,6 +379,8 @@ def load(path: str) -> dict[str, Family]:
             raise RuntimeError(f"fonts.{name}: url and files are mutually exclusive")
         if f.url and not f.globs:
             raise RuntimeError(f"fonts.{name}: url needs globs")
+        if f.strip is not None and (not isinstance(f.strip, int) or isinstance(f.strip, bool) or f.strip < 0):
+            raise RuntimeError(f"fonts.{name}: strip must be a non-negative integer")
         out[name] = f
     return out
 
@@ -424,6 +452,20 @@ def glob_regex(pattern: str) -> str:
             out.append(re.escape(c))
     out.append("\\Z")
     return "".join(out)
+
+
+def member_name(name: str, strip: int | None) -> str:
+    """The name a member gets under the family directory: the flat base name
+    by default, or the archive path minus `strip` leading segments."""
+    if strip is None:
+        return posix_base(name)
+    parts = [p for p in name.split("/") if p]
+    kept = parts[strip:]
+    if not kept:
+        raise RuntimeError(f"{name}: strip = {strip} drops the whole path")
+    if any(p in (".", "..") for p in kept):
+        raise RuntimeError(f"{name}: refusing a relative path component")
+    return "/".join(kept)
 
 
 def posix_base(name: str) -> str:
