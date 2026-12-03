@@ -46,9 +46,10 @@
 
 # ---- systemd user units ----
 # day/night: one process owns the schedule (07:00 light, 18:00 dark) and drives
-# wallpaper.py (awww) and appearance.py (gsettings); the whole dir is symlinked.
-"~/.config/systemd/user/wallpaper" = { source = "~/dotfiles/wallpaper", mode = "symlink" }
-"~/.config/systemd/user/daynight.service" = { source = "~/dotfiles/wallpaper/daynight.service", mode = "symlink" }
+# wallpaper.py (awww) and appearance.py (gsettings). The helpers live next to the
+# unit, so the whole dir is symlinked and ExecStart points inside it.
+"~/.config/systemd/user/wallpaper" = { source = "~/dotfiles/systemd/user/wallpaper", mode = "symlink" }
+"~/.config/systemd/user/daynight.service" = { source = "~/dotfiles/systemd/user/wallpaper/daynight.service", mode = "symlink" }
 "~/.config/systemd/user/ssh-add-pass.service" = { source = "~/dotfiles/systemd/user/ssh-add-pass.service", mode = "symlink" }
 "~/.config/systemd/user/github-token.service" = { source = "~/dotfiles/systemd/user/github-token.service", mode = "symlink" }
 
