@@ -4,8 +4,12 @@ Documentation=man:awww(1) man:gsettings(1)
 # One process owns both the schedule and the switching, so no timer unit has to
 # repeat the times: SCHEDULE in daynight.py is the whole schedule. The two
 # helpers (wallpaper.py for awww, appearance.py for gsettings) sit next to it.
-# The awww daemon itself is started by niri at login; WAYLAND_DISPLAY and
-# XDG_RUNTIME_DIR come from the user manager (imported by niri-session).
+# The awww daemon is spawned by niri at login, so wait for the compositor. Its
+# WAYLAND_DISPLAY cannot be relied on here (niri-session exports it to the user
+# manager after this unit may already have started); wallpaper.py recovers the
+# display name from the daemon socket instead.
+After=niri.service
+Wants=niri.service
 
 [Service]
 Type=simple

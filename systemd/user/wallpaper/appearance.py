@@ -25,9 +25,15 @@ from pathlib import Path
 APPEARANCE_SCHEMA = "org.gnome.desktop.interface"
 
 # Per set name, the keys org.gnome.desktop.interface gets.
+# icon-theme is deliberately absent: it does not follow the light/dark schedule
+# (breeze vs breeze-dark was arbitrary), and writing it here overrode whatever
+# nwg-look had set. The icon theme is one choice for both modes, so nwg-look owns
+# it via gsettings and gtk-3.0/gtk-4.0 settings.ini, plus the flatpak override it
+# exports. GTK has no environment variable for it either, so niri's environment
+# block cannot take over the job.
 APPEARANCE = {
-    "light": {"color-scheme": "prefer-light", "gtk-theme": "adw-gtk3", "icon-theme": "breeze"},
-    "dark": {"color-scheme": "prefer-dark", "gtk-theme": "adw-gtk3-dark", "icon-theme": "breeze-dark"},
+    "light": {"color-scheme": "prefer-light", "gtk-theme": "adw-gtk3"},
+    "dark": {"color-scheme": "prefer-dark", "gtk-theme": "adw-gtk3-dark"},
 }
 
 GSETTINGS_TIMEOUT = 30.0

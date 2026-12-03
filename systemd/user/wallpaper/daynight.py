@@ -41,7 +41,7 @@ SCHEDULE = [((7, 0), "light"), ((18, 0), "dark")]
 
 # Longest sleep between wall-clock rechecks: time.sleep() counts monotonic time,
 # which pauses during suspend, so the loop re-reads the clock periodically to
-# notice a jump. Five minutes is the cost of a resume or a clock change: the
+# notice a jump. Half a minute is the cost of a resume or a clock change: the
 # switch itself is not delayed, because the last sleep before it is shortened to
 # the exact remaining time.
 MAX_SLEEP = 30.0
