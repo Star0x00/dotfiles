@@ -1,0 +1,4 @@
+# pig = @pi-in-go/pig, the Go port of pi. Managed on its own so pi and pig
+# upgrade independently (pig self-update stays off; mise owns the binary).
+[tools]
+"npm:@pi-in-go/pig" = "latest"

@@ -25,6 +25,17 @@
 # ---- app configs (dotfiles repo, whole dir or file) ----
 # nvim: symlink on purpose so lazy.nvim's nvim-pack-lock.json writes through to the repo
 "~/.config/nvim" = { source = "~/dotfiles/nvim", mode = "symlink" }
+# emacs: config lives at ~/.config/emacs (Emacs 27+ XDG default).
+# Only the files we author are linked in, one by one: Emacs writes runtime
+# state (custom.el, projects.eld, eln-cache, elpa/gnupg, lock files) into its
+# user-emacs-directory, and a whole-directory symlink would dump all of that
+# into the repo.
+"~/.config/emacs/early-init.el" = { source = "~/dotfiles/emacs/early-init.el", mode = "symlink" }
+"~/.config/emacs/init.el" = { source = "~/dotfiles/emacs/init.el", mode = "symlink" }
+# The modules under lisp/ are read-only as far as Emacs is concerned (it writes
+# nothing there), so the whole directory can be linked.
+"~/.config/emacs/lisp" = { source = "~/dotfiles/emacs/lisp", mode = "symlink" }
+
 "~/.config/starship.toml" = "~/dotfiles/starship.toml"
 # niri session PATH: mise shims available to niri and everything it spawns.
 "~/.config/systemd/user/niri.service.d/10-mise-path.conf" = { source = "~/dotfiles/systemd/user/niri.service.d/10-mise-path.conf", mode = "symlink" }
@@ -59,3 +70,11 @@
 "~/.pi/agent/settings.json" = { source = "~/dotfiles/pi/agent/settings.json", mode = "symlink" }
 "~/.pi/agent/themes" = "~/dotfiles/pi/agent/themes"
 "~/.pi/agent/skills" = { source = "~/dotfiles/pi/agent/skills", mode = "symlink" }
+
+# pig agent: PiG's config root is PIG_HOME (~/.config/pig, set in the shell rc files),
+# so it never touches ~/.pi. Same authoring files as pi, minus pi's extensions.
+"~/.config/pig/agent/APPEND_SYSTEM.md" = { source = "~/dotfiles/pig/agent/APPEND_SYSTEM.md", mode = "symlink" }
+"~/.config/pig/agent/mcp.json" = { source = "~/dotfiles/pig/agent/mcp.json", mode = "symlink" }
+"~/.config/pig/agent/settings.json" = { source = "~/dotfiles/pig/agent/settings.json", mode = "symlink" }
+"~/.config/pig/agent/skills" = { source = "~/dotfiles/pig/agent/skills", mode = "symlink" }
+"~/.config/pig/agent/themes" = "~/dotfiles/pig/agent/themes"

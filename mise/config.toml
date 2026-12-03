@@ -1,5 +1,6 @@
 # Global mise config is split into topic fragments in ./conf.d/:
 #   00-tools.toml      [tools]
+#   01-pig.toml        [tools] pig only (PiG upgrades separately from pi)
 #   05-settings.toml   [settings]
 #   10-dotfiles.toml   [dotfiles] mappings
 #   20-tasks.toml      [tasks]
@@ -12,6 +13,7 @@
 [dotfiles]
 "~/.config/mise/config.toml" = { source = "~/dotfiles/mise/config.toml", mode = "symlink" }
 "~/.config/mise/conf.d/00-tools.toml" = { source = "~/dotfiles/mise/conf.d/00-tools.toml", mode = "symlink" }
+"~/.config/mise/conf.d/01-pig.toml" = { source = "~/dotfiles/mise/conf.d/01-pig.toml", mode = "symlink" }
 "~/.config/mise/conf.d/05-settings.toml" = { source = "~/dotfiles/mise/conf.d/05-settings.toml", mode = "symlink" }
 "~/.config/mise/conf.d/10-dotfiles.toml" = { source = "~/dotfiles/mise/conf.d/10-dotfiles.toml", mode = "symlink" }
 "~/.config/mise/conf.d/20-tasks.toml" = { source = "~/dotfiles/mise/conf.d/20-tasks.toml", mode = "symlink" }
