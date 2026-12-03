@@ -27,6 +27,8 @@ load-env {
   EDITOR: "flow"
   HOME: "/var/home/qwerhyy"
   XDG_CACHE_HOME: "/var/home/qwerhyy/.cache"
+  # pig (PiG, the Go port of pi) keeps its own config root; without this it uses ~/.pig
+  PIG_HOME: "/var/home/qwerhyy/.config/pig"
 
   XMODIFIERS: "@im=fcitx"
   INPUT_METHOD: "fcitx"

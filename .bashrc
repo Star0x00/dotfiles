@@ -25,6 +25,8 @@ export PATH
 # Misc
 export EDITOR="nvim"
 export XDG_CACHE_HOME="$HOME/.cache"
+# pig (PiG, the Go port of pi) keeps its own config root; without this it uses ~/.pig
+export PIG_HOME="$HOME/.config/pig"
 
 # ssh agent
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
