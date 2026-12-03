@@ -58,6 +58,7 @@ run = [
   "flatpak override --user --env=QT_QPA_PLATFORMTHEME=qt6ct",
   '''for d in ~/.var/app/*/config; do [ -d "$d" ] || continue; [ -e "$d/fontconfig" ] || ln -s ~/.config/fontconfig "$d/fontconfig"; done''',
   'flatpak override --user --env=GTK_THEME=Adwaita:dark io.typora.Typora',
+  'flatpak override --user --filesystem=~/.var/app:rw io.github.kolunmi.Bazaar',
 ]
 
 [tasks.install-fonts]
