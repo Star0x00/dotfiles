@@ -1,0 +1,26 @@
+{
+  "defaultProvider": "deepseek",
+  "defaultModel": "deepseek-flash",
+  "defaultThinkingLevel": "low",
+  "showHardwareCursor": true,
+  "tuiMode": "fullscreen",
+  "terminal": {
+    "imageWidthCells": 100
+  },
+  "hideThinkingBlock": true,
+  "treeFilterMode": "default",
+  "quietStartup": true,
+  "cacheWarming": "streaming",
+  "editorPaddingX": 0,
+  "autocompleteMaxVisible": 5,
+  "images": {
+    "autoResize": true
+  },
+  "lastChangelogVersion": "1.7.0",
+  "packages": [
+    "git:https://github.com/Star0x00/pi-open-tui.git"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"git:https://github.com/Star0x00/pi-open-tui.git\",\"scope\":\"user\"}": "0.4.10"
+  }
+}
