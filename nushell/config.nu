@@ -39,6 +39,16 @@ zoxide init nushell --cmd cd | save -f ($nu.data-dir | path join "vendor/autoloa
 if (which mise | is-not-empty) {
   ^mise activate nu | save -f ($nu.data-dir | path join "vendor/autoload/mise.nu")
 }
+# carapace: 外部命令补全,含 git 分支、systemd unit 这类动态值。
+# 和上面几个一样每次启动生成到 autoload,不常驻任何进程。
+# mise 的 shim 每次补全要多过一次 dispatch(~20ms),所以生成时把脚本里的
+# 调用换成真实二进制路径。
+if (which carapace | is-not-empty) {
+  let bin = (try { ^mise which carapace | str trim } catch { (which carapace).path })
+  ^carapace _carapace nushell
+  | str replace --all 'carapace $spans.0' $'($bin) $spans.0'
+  | save -f ($nu.data-dir | path join "vendor/autoload/carapace.nu")
+}
 # starship prompt
 if (which starship | is-not-empty) {
   starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")

@@ -1,6 +1,7 @@
 [tools]
 pi = "latest"
 "github:neovim/neovim" = "latest"
+nushell = "latest"
 
 # ---- CLI / editors ----
 zmx = "latest"
@@ -8,6 +9,7 @@ jq = "latest"
 ripgrep = "latest"
 fd = "latest"
 fzf = "latest"
+carapace = "latest"
 zoxide = "latest"
 bat = "latest"
 gh = "latest"
