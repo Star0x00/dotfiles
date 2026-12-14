@@ -7,6 +7,12 @@
       },
       "exposure": "codemode",
       "description": "Exa web search and page fetch for current information."
+    },
+    "nushell": {
+      "command": "nu",
+      "args": ["--mcp"],
+      "exposure": "codemode",
+      "description": "Run nushell: structured pipelines over files and commands, plus command help."
     }
   }
 }
