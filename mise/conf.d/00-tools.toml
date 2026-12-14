@@ -1,6 +1,6 @@
 [tools]
 pi = "latest"
-"github:neovim/neovim" = "latest"
+"npm:@pi-in-go/pig" = "latest"
 nushell = "latest"
 
 # ---- CLI / editors ----
@@ -52,3 +52,12 @@ node = "latest"
 [tools."github:HalFrgrd/flyline"]
 version = "latest"
 rename_exe = "libflyline.so"
+
+[tools."github:opensec-git/Pi-Bolt"]
+version = "latest"
+version_prefix = "bolt-v"
+asset_pattern = 'pi-bolt-{{ os(macos="darwin", windows="win32") }}-{{ arch() }}.tar.gz'
+platforms.windows-x64 = { asset_pattern = "pi-bolt-win32-x64.zip" }
+platforms.macos-arm64 = { rename_exe = { pi = "pi-bolt" }, filter_bins = "pi-bolt" }
+platforms.linux-x64 = { rename_exe = { pi = "pi-bolt" }, filter_bins = "pi-bolt" }
+platforms.linux-arm64 = { rename_exe = { pi = "pi-bolt" }, filter_bins = "pi-bolt" }
