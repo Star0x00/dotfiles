@@ -21,6 +21,7 @@
 
 "~/.config/nushell/config.nu" = "~/dotfiles/nushell/config.nu"
 "~/.config/nushell/env.nu" = "~/dotfiles/nushell/env.nu"
+"~/.config/nushell/prompt.nu" = "~/dotfiles/nushell/prompt.nu"
 
 # ---- app configs (dotfiles repo, whole dir or file) ----
 # nvim: symlink on purpose so lazy.nvim's nvim-pack-lock.json writes through to the repo

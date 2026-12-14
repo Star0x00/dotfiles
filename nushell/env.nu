@@ -1,4 +1,4 @@
-$env.config.buffer_editor = "flow"
+$env.config.buffer_editor = "nvim"
 $env.config.show_banner = false
 
 $env.LANG = "en_US.UTF-8"
@@ -22,6 +22,7 @@ load-env {
     | append "/home/linuxbrew/.linuxbrew/bin/"
     | append "/var/home/qwerhyy/.zvm/bin"
     | append "/var/home/qwerhyy/.pixi/bin"
+    | append "/var/home/qwerhyy/.minimax-code/bin/"
     | str join ":"
   )
   EDITOR: "flow"
@@ -40,6 +41,7 @@ load-env {
 if (which pass | is-not-empty) {
   let keys = [
     { var: "DEEPSEEK_API_KEY", entry: "api/deepseek" }
+    { var: "MINIMAX_CN_API_KEY", entry: "api/minimax" }
     { var: "EXA_API_KEY", entry: "api/exa" }
     # Fine-grained PAT for every tool that wants a token: gh, mise, curl, ...
     # gh prefers GITHUB_TOKEN over its stored OAuth token, so gh runs on it too.

@@ -10,7 +10,7 @@ $env.LANG = "en_US.UTF-8"
 # (or import) custom commands, or run any other startup tasks.
 # See https://www.nushell.sh/book/configuration.html
 #
-# Nushell sets "sensible defaults" for most configuration settings, 
+# Nushell sets "sensible defaults" for most configuration settings,
 # so your `config.nu` only needs to override these defaults if desired.
 #
 # You can open this file in your default editor using:
@@ -49,10 +49,9 @@ if (which carapace | is-not-empty) {
   | str replace --all 'carapace $spans.0' $'($bin) $spans.0'
   | save -f ($nu.data-dir | path join "vendor/autoload/carapace.nu")
 }
-# starship prompt
-if (which starship | is-not-empty) {
-  starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
-}
+# prompt: 原生 nushell 提示符(nushell/prompt.nu)。starship 只留给 bash/zsh,
+# 在 nushell 里它是每次画提示符都起一个进程。
+source ~/.config/nushell/prompt.nu
 
 # fzf: nushell 无内置绑定,用 commandline + keybinding 自接
 # Ctrl-R 模糊历史(预览用 nu-highlight 上色)
@@ -79,3 +78,13 @@ $env.config.keybindings ++= [
     }]
   }
 ]
+
+# 命令不存在时问 mise 的本地 registry,不联网。
+if (which mise | is-not-empty) {
+  $env.config.hooks.command_not_found = {|cmd|
+    let r = (^mise registry $cmd | complete)
+    if $r.exit_code != 0 or (($r.stdout | str trim) | is-empty) { return null }
+    let tool = ($r.stdout | lines | first | split row " " | first)
+    $"($cmd) 不在 PATH;mise 可以装: mise use -g ($tool)"
+  }
+}
