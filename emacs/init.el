@@ -7,6 +7,7 @@
 ;;   my-packages  XDG directories, package.el, use-package
 ;;   my-ui        theme, fonts, line numbers, scrolling
 ;;   my-prog      editing behavior, completion, tree-sitter, flymake, eglot
+;;   my-org       Org: capture, agenda, refile targets
 ;;
 ;; To add a feature, append a (use-package ...) block to the module it belongs
 ;; to. A new area gets a new file under lisp/, added to the requires below.
@@ -18,6 +19,7 @@
 (require 'my-packages)
 (require 'my-ui)
 (require 'my-prog)
+(require 'my-org)
 
 (provide 'init)
 ;;; init.el ends here

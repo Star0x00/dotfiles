@@ -8,10 +8,11 @@
 | 文件 | 作用 |
 | --- | --- |
 | `early-init.el` | 钉住 XDG 配置目录、关启动画面、eln 缓存位置、GUI 字体、启动期优化（GC 和 file-name-handler 启动后恢复） |
-| `init.el` | 入口：把 `lisp/` 加进 `load-path`，按顺序 `require` 下面三个模块 |
+| `init.el` | 入口：把 `lisp/` 加进 `load-path`，按顺序 `require` 下面四个模块 |
 | `lisp/my-packages.el` | XDG 目录、`package.el`（三个仓库、安装优先级）、`use-package` 默认值 |
 | `lisp/my-ui.el` | 主题（doom-themes、doom-modeline、跟随系统明暗）、字体（CJK 回退与 `my/font-grid-check`）、行号、bidi、滚动、光标/括号/响铃 |
 | `lisp/my-prog.el` | 编辑习惯（y/n、撤销限额、自动重载、savehist 等）、minibuffer 自身设置、补全（which-key、vertico/orderless/marginalia/consult、corfu/cape）、tree-sitter 语法与安装命令、C/Zig 主模式、flymake（指示点、`trusted-content`）、eglot（clangd/zls）、dired/编译/diff 修补 |
+| `lisp/my-org.el` | Org：`~/Documents/org` 目录、capture 模板、agenda、refile 目标。全是内置功能，不装包 |
 
 仓库里只有这些文件（加这份 README）。Emacs 运行时会自己写的东西（`custom.el`、
 `projects.eld`、`eln-cache`、`elpa/gnupg`、锁文件）都在 `~/.config/emacs` 的
@@ -32,6 +33,7 @@
 | 下载的包 | `~/.local/share/emacs/elpa` |
 | `custom.el`、备份、自动保存、recentf、history、places、projects.eld | `~/.local/state/emacs` |
 | 原生编译缓存 | `~/.cache/emacs/eln-cache` |
+| Org 文件（待办、笔记） | `~/Documents/org`（自己的数据，用 git 管，不在仓库里） |
 
 ## 首次启动
 
@@ -109,6 +111,39 @@ checkdoc 都是它的后端。
   列表里的文件仍然不跑。
 - 嫌 Emacs Lisp 的 checkdoc 啰嗦：把配置里注释的那行
   `(remove-hook 'flymake-diagnostic-functions #'elisp-flymake-checkdoc t)` 取消注释。
+
+## Org（待办与日程）
+
+现在只开了内置的 Org，没有 org-modern、org-roam 之类的包。文件在 `~/Documents/org`：
+
+| 文件 | 作用 |
+| --- | --- |
+| `inbox.org` | capture 的落点，只进不整理 |
+| `gtd.org` | 真正的待办，从 inbox refile 过来 |
+| `notes.org` | 笔记（按需建，同样在 `org-agenda-files` 里） |
+
+`org-agenda-files` 指向整个 `~/Documents/org` 目录，所以目录里新增 `.org` 文件会自动进 agenda；
+子目录不会，要单独加进列表。
+
+| 键 | 作用 |
+| --- | --- |
+| `C-c n` | capture：`t` 待办、`n` 笔记，都写进 `inbox.org` |
+| `C-c a a` | 本周 agenda（今天起那一列） |
+| `C-c a t` | 所有未完成的 TODO |
+| `C-c l` | 存一个链接（`org-store-link`），之后用 `C-c C-l` 插进去 |
+| `C-c C-w` | refile 光标处的条目到别的文件 |
+| `C-c C-t` / `C-c C-s` / `C-c C-d` | 改状态 / 排期 / 设截止日 |
+
+- **capture 键是 `C-c n`，不是 Org 默认的 `C-c c`**：`C-c c` 在 `my-prog.el` 里给了
+  `ghostel-compile`。
+- Org 在第一次 `C-c a` / `C-c n` / `C-c l` 时才加载（`use-package` 的 `:bind` 会建
+  autoload），启动不变慢。
+- **不要**用 `use-package org :ensure t` 从 ELPA 装 Org 本体：会覆盖 Emacs 自带的
+  9.8，和其它内置模块打架。
+- 笔记要搬过来时：`.org` 文件直接放 `~/Documents/org`（或加子目录到 `org-agenda-files`）。
+  Obsidian 的 markdown 不会自动转换；可以两边并存，先搬「会和待办发生关系」的那部分。
+- 后续按需再加，一次一个：`org-modern`（好看）、`denote`（纯文件双链笔记，比 org-roam
+  轻）、`org-super-agenda`（agenda 分组）。
 
 ## C 和 Zig（tree-sitter + eglot）
 
