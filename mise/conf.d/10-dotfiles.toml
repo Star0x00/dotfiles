@@ -37,9 +37,10 @@
 "~/.config/emacs/lisp" = { source = "~/dotfiles/emacs/lisp", mode = "symlink" }
 
 "~/.config/starship.toml" = "~/dotfiles/starship.toml"
-# niri session PATH: mise shims available to niri and everything it spawns.
-"~/.config/systemd/user/niri.service.d/10-mise-path.conf" = { source = "~/dotfiles/systemd/user/niri.service.d/10-mise-path.conf", mode = "symlink" }
-"~/.config/systemd/user/niri.service.d/20-session-env.conf" = { source = "~/dotfiles/systemd/user/niri.service.d/20-session-env.conf", mode = "symlink" }
+# Session-wide environment, shared by any WM that runs as a systemd user unit.
+# The drop-in is symlinked into each WM unit's .service.d/ directory.
+"~/.config/systemd/user/session-env.conf" = { source = "~/dotfiles/systemd/user/session-env.conf", mode = "symlink" }
+"~/.config/systemd/user/niri.service.d/10-session-env.conf" = { source = "~/dotfiles/systemd/user/session-env.conf", mode = "symlink" }
 
 # ---- systemd user units ----
 # day/night: one process owns the schedule (07:00 light, 18:00 dark) and drives
