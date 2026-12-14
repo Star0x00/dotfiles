@@ -1,0 +1,72 @@
+# vim: set filetype=dockerfile
+# Emacs + 开发工具链的 Toolbx 镜像（Arch 基础）。构建和使用见同目录 README.md。
+
+FROM quay.io/toolbx/arch-toolbox:latest
+
+# 基础镜像里的官方镜像列表在容器里拉得很慢，换成中科大
+RUN echo 'Server = https://mirrors.ustc.edu.cn/archlinux/$repo/os/$arch' > /etc/pacman.d/mirrorlist
+
+# CachyOS 仓库直接写进 pacman.conf，不用官方的 cachyos-repo-add-script：那个脚本做的事
+# 就是下面这几步（收 key、装 keyring、插仓库段），却要额外下载脚本和四个 awk 文件，
+# 还要打补丁（dirmngr 在这边的网络会卡死、pacman -U 没带 --noconfirm、镜像地址要换）。
+#
+# 两点要注意：
+# - 仓库段必须插在 [core] 前面，pacman 按出现顺序取包，放后面就拿不到重编译的包了。
+# - znver4 的包文件名带 x86_64_v4，Architecture 里要显式列出来。原版 pacman 就够用，
+#   不需要 CachyOS 那个补丁版（它只是多了按 CPU 自动挑 ISA 级别的 Architecture = auto）。
+# - 中科大偶尔会卡到 pacman 超时（"Operation too slow"），所以涉及下载的两步都重试几次。
+RUN retry() { for attempt in 1 2 3; do "$@" && return 0; sleep 15; done; "$@"; } \
+ && pacman-key --init \
+ && curl -fsSL 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xF3B607488DB35A47' -o /tmp/cachyos.asc \
+ && pacman-key --add /tmp/cachyos.asc \
+ && pacman-key --lsign-key F3B607488DB35A47 \
+ && sed -i 's/^Architecture = .*/Architecture = x86_64 x86_64_v4/' /etc/pacman.conf \
+ && printf '%s\n' \
+    '[cachyos-znver4]' \
+    'Server = https://mirrors.ustc.edu.cn/cachyos/repo/x86_64_v4/$repo' \
+    '' \
+    '[cachyos-core-znver4]' \
+    'Server = https://mirrors.ustc.edu.cn/cachyos/repo/x86_64_v4/$repo' \
+    '' \
+    '[cachyos-extra-znver4]' \
+    'Server = https://mirrors.ustc.edu.cn/cachyos/repo/x86_64_v4/$repo' \
+    '' \
+    '[cachyos]' \
+    'Server = https://mirrors.ustc.edu.cn/cachyos/repo/x86_64/$repo' \
+    '' > /etc/pacman.d/cachyos.conf \
+ && awk '/^\[core\]/ { while ((getline line < "/etc/pacman.d/cachyos.conf") > 0) print line } { print }' \
+      /etc/pacman.conf > /tmp/pacman.conf \
+ && mv /tmp/pacman.conf /etc/pacman.conf \
+ && retry pacman -Sy --noconfirm \
+ && retry pacman -S --noconfirm --needed cachyos-keyring
+
+# Emacs（wayland = pgtk）、原生编译、C/C++/Zig 工具链、编辑器、搜索和小工具
+# wl-clipboard：toolbox 把 Wayland socket 传进容器，nvim/emacs 靠它读写宿主的系统剪贴板
+RUN retry() { for attempt in 1 2 3; do "$@" && return 0; sleep 15; done; "$@"; } \
+ && retry pacman -Syu --noconfirm --needed \
+    gram \
+    emacs-wayland \
+    libgccjit \
+    clang \
+    gdb \
+    cmake \
+    ninja \
+    pkgconf \
+    zig \
+    neovim \
+    git \
+    jujutsu \
+    ripgrep \
+    fd \
+    fzf \
+    jq \
+    tree-sitter-cli \
+    nushell \
+    unzip \
+    xz \
+    wget \
+    curl \
+    aspell \
+    aspell-en \
+    wl-clipboard \
+ && pacman -Scc --noconfirm

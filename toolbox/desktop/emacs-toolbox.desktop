@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Emacs (toolbox)
+GenericName=Text Editor
+Comment=Emacs running in the devbox toolbox container
+Exec=toolbox run -c devbox emacs %F
+Icon=emacs
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=emacs;editor;text;
+MimeType=text/plain;text/markdown;text/x-c;text/x-c++;text/x-makefile;text/x-shellscript;text/x-python;application/json;
+StartupWMClass=emacs

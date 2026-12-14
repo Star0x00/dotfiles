@@ -26,6 +26,14 @@
 # ---- app configs (dotfiles repo, whole dir or file) ----
 # nvim: symlink on purpose so lazy.nvim's nvim-pack-lock.json writes through to the repo
 "~/.config/nvim" = { source = "~/dotfiles/nvim", mode = "symlink" }
+
+# ---- toolbox (devbox container) ----
+# neovim and emacs live in the devbox container; these two put the host-side
+# entry points in place: an nvim wrapper on PATH and an Emacs desktop entry.
+"~/.local/bin/nvim" = { source = "~/dotfiles/toolbox/bin/nvim", mode = "symlink" }
+"~/.local/share/applications/emacs-toolbox.desktop" = { source = "~/dotfiles/toolbox/desktop/emacs-toolbox.desktop", mode = "symlink" }
+"~/.local/share/applications/gram-toolbox.desktop" = { source = "~/dotfiles/toolbox/desktop/gram-toolbox.desktop", mode = "symlink" }
+# emacs: config lives at ~/.config/emacs (Emacs 27+ XDG default).
 # emacs: config lives at ~/.config/emacs (Emacs 27+ XDG default).
 # Only the files we author are linked in, one by one: Emacs writes runtime
 # state (custom.el, projects.eld, eln-cache, elpa/gnupg, lock files) into its

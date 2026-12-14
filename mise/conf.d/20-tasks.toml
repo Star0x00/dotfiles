@@ -1,6 +1,17 @@
 [tasks]
 status-dotfiles = "mise bootstrap dotfiles status"
 
+# The devbox image is built on this machine, not in CI: the CachyOS znver4
+# packages need a Zen 4 CPU, which a GitHub runner can't be relied on to have.
+# --pull=newer picks up a fresher arch-toolbox base when one exists.
+[tasks.build-devbox]
+description = "Build the devbox toolbox image from toolbox/Containerfile"
+dir = "~/dotfiles/toolbox"
+run = [
+  "podman build --layers --pull=newer -t localhost/arch-devbox:latest .",
+  "toolbox rm -f devbox && toolbox create -i localhost/arch-devbox:latest devbox"
+]
+
 [tasks.apply-dotfiles]
 description = "Apply dotfiles, installing any missing font first"
 depends = ["install-fonts"]

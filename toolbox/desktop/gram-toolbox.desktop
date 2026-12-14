@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Gram (toolbox)
+GenericName=Text Editor
+Comment=Gram running in the devbox toolbox container
+Exec=toolbox run -c devbox gram %F
+Icon=app.liten.Gram
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=gram;editor;text;
+MimeType=text/plain;text/markdown;text/x-c;text/x-c++;text/x-makefile;text/x-shellscript;text/x-python;application/json;
+StartupWMClass=app.liten.Gram

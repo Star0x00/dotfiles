@@ -1,0 +1,11 @@
+#!/bin/sh
+# Neovim 只装在 devbox 这个 toolbox 容器里，宿主机上用这个包装脚本调用。
+# toolbox run 会在容器停着的时候先把它拉起来，所以直接调用就行。
+#
+# 容器里的 PATH 也带着 ~/.local/bin，不加判断的话 nvim 会绕回这个脚本自己，
+# 所以先看 toolbox 的标记文件，在容器里就直接跑容器里的那个。
+if [ -e /run/.toolboxenv ]; then
+  exec /usr/bin/nvim "$@"
+fi
+
+exec toolbox run -c devbox /usr/bin/nvim "$@"
