@@ -8,7 +8,7 @@
 ;;   4. C and Zig: which major modes are used.
 ;;   5. Flymake: how diagnostics are shown.
 ;;   6. Eglot: how clangd and zls are started.
-;;   7. Built-in tooling: dired, compilation output, diff, ediff.
+;;   7. Built-in tooling: Dired, compilation output, diff, ediff.
 ;; Programs are found through `exec-path', which comes from the environment; this
 ;; file does not touch it.
 
@@ -25,12 +25,15 @@
 (defvar flymake-warning-bitmap)
 (defvar my/data-directory)
 (defvar which-key-idle-delay)
+(defvar ghostel-semi-char-mode-map)
+(defvar ghostel-eval-cmds)
 (declare-function cape-dabbrev "cape")
 (declare-function cape-file "cape")
 (declare-function ediff-setup-windows-plain "ediff-wind")
 (declare-function global-corfu-mode "corfu" (&optional arg))
 (declare-function marginalia-mode "marginalia" (&optional arg))
 (declare-function vertico-mode "vertico" (&optional arg))
+(declare-function ghostel-send-key "ghostel" (&optional argv &optional argv))
 
 ;;; Code:
 
@@ -172,6 +175,16 @@ configuration only."
 ;; asks it to. Narrow this to specific project directories if that matters.
 (setq trusted-content '("~/"))
 
+;; The elisp byte-compile backend does not run in this Emacs: it spawns a fresh
+;; `emacs -Q --batch' that compiles a copy of the buffer. That child has no
+;; load-path from init.el, so it only finds what `./' and
+;; `elisp-flymake-byte-compile-load-path' provide, and every (require 'my-...)
+;; in init.el is reported as a missing file. Point it at lisp/ and the
+;; installed packages so the checks see the same libraries the config does.
+(setq elisp-flymake-byte-compile-load-path
+      (append (list (expand-file-name "lisp" user-emacs-directory) "./")
+              (directory-files package-user-dir t "\\`[^.]")))
+
 ;; The stock indicators are a "!" for warnings and notes and "!!" for errors,
 ;; which look like typos in the fringe. Use one dot per severity instead; the
 ;; colour comes from the flymake-*-fringe faces (red, yellow, blue).
@@ -192,6 +205,15 @@ configuration only."
   :custom
   (eglot-autoshutdown t)               ; stop the server when its last buffer closes
   (eglot-report-progress nil))         ; no progress spam in the echo area
+
+;;; Ghostel(better terminal)
+
+(use-package ghostel
+  :ensure t)
+
+(require 'ghostel-compile)
+
+(global-set-key (kbd "C-c c") #'ghostel-compile)
 
 ;;; Built-in tooling
 
