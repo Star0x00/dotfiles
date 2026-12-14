@@ -17,6 +17,18 @@ taboverview > .overview {
     color: var(--ghostty-fg, var(--window-fg-color));
 }
 
+/* Tab overview header bar (search button + "N Tabs" title). Painted with
+ * Ghostty's own colours: left to the GTK theme it borrows the desktop
+ * palette, so whenever the desktop is on its light variant the strip turns
+ * near-white above the dark overview. */
+taboverview > .overview headerbar {
+    background-color: var(--ghostty-bg, var(--window-bg-color));
+    color: var(--ghostty-fg, var(--window-fg-color));
+    box-shadow: none;
+    border-bottom: 1px solid
+        color-mix(in srgb, var(--ghostty-fg, var(--window-fg-color)) 8%, transparent);
+}
+
 /* Dialogs (config errors, close confirmation): the headerbar blends into the
  * dialog body instead of drawing its own strip. */
 headerbar {

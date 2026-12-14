@@ -1,7 +1,7 @@
 # Ghostty configuration
 # Managed via dotfiles (symlinked by home-manager)
 
-command = bash
+command = nu
 shell-integration-features = no-cursor, ssh-terminfo
 
 theme = light:Ayu Light,dark:Ayu
