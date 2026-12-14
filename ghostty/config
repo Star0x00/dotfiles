@@ -9,10 +9,20 @@ theme = light:Ayu Light,dark:Ayu
 # Font (monospace + CJK fallback), sized up for readability
 # NOTE: ghostty's font-family does NOT split on comma — repeat the key to
 # build the fallback chain (there is no font-family-fallback key).
-font-family = Ioskeley Mono Term
+# Weight: Ioskeley Mono Term is a static font, so font-variation=wght=500 is
+# ignored, and font-thicken/font-thicken-strength only work on macOS. Named
+# weight families are the lever instead: Medium = 500, Semibold = 600,
+# Extrabold, Heavy, Light, SemiLight. Bold has no family alias, so set
+# font-family-bold explicitly: with the Medium family a bold request resolves
+# back to Medium and bold text stops looking bold.
+font-family = Ioskeley Mono Term Medium
+font-family-bold = Ioskeley Mono Term Semibold
+font-family-bold-italic = Ioskeley Mono Term Semibold
 # font-family = Iosevka Star Fixed
 font-family = Maple Mono NF CN
 font-size = 14
+# Cell spacing only (glyph width would need a variable font with a wdth axis).
+# adjust-cell-width = 110%
 
 # Appearance
 # NOTE: keep this at 1 (opaque) so Ghostty keeps the GTK window's solid
@@ -21,6 +31,7 @@ font-size = 14
 # window -> the "flash" seen on new tabs (ghostty #8208 / #8835). Transparency
 # + blur are applied by niri instead (window-rule in niri/config/rules.kdl).
 background-opacity = 1
+minimum-contrast = 1.5
 
 # Make GTK's own window background use the terminal colors. Without this the
 # window background picks the GTK theme's grey instead of Catppuccin.
@@ -30,12 +41,12 @@ cursor-style = block
 cursor-style-blink = true
 
 # No title bar at all (niri tiles and draws the shadows, so GTK chrome only
-# wastes a row). Tabs still exist — the strip is hidden, see
-# `window-show-tab-bar` + the `toggle_tab_overview` keybind below.
-# The gtk-titlebar* / gtk-tabs-location / gtk-wide-tabs options do nothing
-# when window-decoration is none, so they are gone.
-window-decoration = none
-window-show-tab-bar = never
+# wastes a row). The tab strip shows up only when a window has more than one
+# tab (`auto`); single-tab windows stay chrome-free. Tab overview is still on
+# `ctrl+shift+o` below. The gtk-titlebar* / gtk-tabs-location / gtk-wide-tabs
+# options do nothing when window-decoration is none, so they are gone.
+window-decoration = server
+window-show-tab-bar = auto
 gtk-custom-css = ~/.config/ghostty/gtk.css
 
 # Behavior
@@ -58,6 +69,9 @@ keybind = ctrl+shift+k=goto_split:up
 keybind = ctrl+shift+l=goto_split:right
 keybind = ctrl+shift+backslash=new_split:right
 keybind = ctrl+shift+-=new_split:down
+
+# Hide the split drag handle (Ghostty 1.4+) so it doesn't overlap the divider
+drag-handle = never
 
 # Quick terminal (scratchpad) — centered, 70% size, overlay layer
 quick-terminal-position = center

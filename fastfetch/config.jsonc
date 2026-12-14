@@ -7,21 +7,9 @@
     "separator": ""
   },
   "logo": {
-    "type": "kitty-direct",
-    "source": "~/.config/fastfetch/bocchi.png",
-    "width": 20,
-    "height": 11,
-    "preserveAspectRatio": true,
-    // The panel is taller than the logo, and fastfetch pads the logo block out
-    // to 11 blank lines below the modules unless this is off (see `tail` in the
-    // pty check) - that padding is the empty area under the table.
-    "printRemaining": false,
-    "padding": {
-      // Rows the image sits below the table's top edge. The image is 11 rows and
-      // the table 13, so 3 lines the image up with the table's bottom border.
-      "top": 2,
-      "left": 1
-    }
+    // The dot-matrix logo is drawn by frame.py next to the table, because
+    // fastfetch cannot place a multi-line text logo beside a multi-line module.
+    "type": "none"
   },
   "modules": [
     {

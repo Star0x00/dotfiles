@@ -18,4 +18,11 @@ require("modules.input")
 require("modules.keybindings")
 require("modules.window-rules")
 
--- Theme colors are set manually to Catppuccin Mocha in modules/appearance.lua.
+-- Fallback border colors are Catppuccin Mocha in modules/appearance.lua;
+-- Noctalia's generated theme overrides them when available.
+local ok, noctalia = pcall(function()
+	return require("noctalia")
+end)
+if ok then
+	noctalia.apply_theme()
+end

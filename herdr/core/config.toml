@@ -1,0 +1,3 @@
+# Default program for new terminals and recovery shells.
+# Each list item is one argument.
+shell = ["nu"]

@@ -26,6 +26,11 @@ require('mini.bracketed').setup()
 require('mini.comment').setup()
 require('mini.cursorword').setup()
 require('mini.icons').setup()
+require('mini.indentscope').setup {
+  symbol = '│',
+}
+require('mini.notify').setup()
+vim.notify = require('mini.notify').make_notify()
 require('mini.input').setup()
 require('mini.move').setup()
 require('mini.operators').setup()

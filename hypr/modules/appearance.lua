@@ -26,8 +26,8 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 0,
-		rounding_power = 1,
+		rounding = 5,
+		rounding_power = 5,
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
@@ -139,5 +139,11 @@ hl.config({
 	misc = {
 		force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = false, -- If true disables the random hyprland logo / anime girl background. :(
+	},
+
+	render = {
+		-- 0.57 auto-switches SDR outputs to HDR when a fullscreen window
+		-- advertises HDR, causing a modeset (screen blink) on every toggle.
+		cm_auto_hdr = 0,
 	},
 })

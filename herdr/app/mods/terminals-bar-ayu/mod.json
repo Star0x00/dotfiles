@@ -1,0 +1,12 @@
+{
+  "place": "none",
+  "title": "Terminals tabs (ayu)",
+  "palette": [
+    {
+      "title": "Hide current tab (keeps running)",
+      "command": "tab.settle",
+      "args": {},
+      "words": "settle park background hide tab"
+    }
+  ]
+}

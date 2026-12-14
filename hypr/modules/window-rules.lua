@@ -49,13 +49,22 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "float app",
+	name = "float qq chat history",
 	match = {
-		class = "(QQ|com.gabm.satty)",
-		title = "(.*聊天记录$|图片查看器|satty)",
+		class = "QQ",
+		title = "(.*聊天记录$|图片查看器)",
 	},
 	float = true,
 	size = { "monitor_w * 0.5", "monitor_h * 0.5" },
+})
+
+hl.window_rule({
+	name = "float image viewers",
+	match = {
+		class = "(com.gabm.satty|dev.noctalia.luciole)",
+	},
+	float = true,
+	size = { "monitor_w * 0.7", "monitor_h * 0.7" },
 })
 
 hl.window_rule({
@@ -63,7 +72,7 @@ hl.window_rule({
 	match = {
 		class = "com.mitchellh.ghostty",
 	},
-	opacity = "0.9 0.8",
+	opacity = "1.0 1.0",
 })
 
 -- Bind apps to specific workspaces

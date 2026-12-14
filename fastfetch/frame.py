@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draw fastfetch's key/value lines as a table.
+"""Draw fastfetch's key/value lines as a table with the dot-matrix logo.
 
 fastfetch has no border for the info panel (only percentage bars have borders),
 so the panel is rendered as plain lines by `panel.jsonc` and this script frames
-them:
+them next to `frieren.txt`:
 
     fastfetch -c ~/.config/fastfetch/panel.jsonc --logo none | frame.py
 
@@ -11,26 +11,28 @@ fastfetch aligns values with a cursor-forward escape (`ESC[10G`) instead of
 padding spaces, so those are expanded first. Widths are then measured on the
 text with ANSI escapes stripped, and East Asian wide characters count as two
 cells, so the right border stays straight.
-
-Only the first line of a multi-line module is placed next to the logo; the rest
-are printed from column 0, so every following line carries INDENT spaces to line
-the box up with the column fastfetch puts the first line in.
 """
 
 import re
 import sys
 import unicodedata
-
-# Columns the logo occupies (width 20 + padding left 1, from config.jsonc) plus
-# the gap before the table. 25 is also the column fastfetch itself puts module
-# text in, so the table lines up with a stock layout.
-INDENT = 25
+from pathlib import Path
 
 ANSI = re.compile(r"\x1b\[[0-9;:]*[a-zA-Z]")
 FORWARD = re.compile(r"\x1b\[(\d+)G")
+COLOR_VAR = re.compile(r"\$([1-9])")
 FRAME = "\x1b[90m"
 RESET = "\x1b[0m"
 PADDING = 1
+GAP = 2
+LOGO_TOP = 1
+LOGO_COLORS = {
+    "1": "#ccccff",
+    "2": "#c6d2ff",
+    "3": "#c1d7ff",
+    "4": "#bedcff",
+    "5": "#bde0fe",
+}
 
 
 def cells(text: str) -> int:
@@ -60,29 +62,47 @@ def expand_forward(text: str) -> str:
     return "".join(out)
 
 
+def logo_lines() -> list[str]:
+    def color(match: re.Match[str]) -> str:
+        hex_color = LOGO_COLORS[match.group(1)].lstrip("#")
+        r, g, b = (int(hex_color[i:i + 2], 16) for i in (0, 2, 4))
+        return f"\x1b[1m\x1b[38;2;{r};{g};{b}m"
+
+    raw = Path(__file__).with_name("frieren.txt").read_text().splitlines()
+    return [COLOR_VAR.sub(color, line) + RESET for line in raw]
+
+
+def table_lines(lines: list[str]) -> list[str]:
+    inner = max(cells(line) for line in lines) + PADDING * 2
+    rule = "─" * inner
+    rows = [FRAME + "╭" + rule + "╮" + RESET]
+    for line in lines:
+        gap = " " * (inner - PADDING - cells(line))
+        rows.append(FRAME + "│" + RESET + " " * PADDING + line + gap + FRAME + "│" + RESET)
+    rows.append(FRAME + "╰" + rule + "╯" + RESET)
+    return rows
+
+
 def main() -> None:
-    indent = int(sys.argv[1]) if len(sys.argv) > 1 else INDENT
     lines = [expand_forward(line).rstrip() for line in sys.stdin.read().splitlines()]
     while lines and not ANSI.sub("", lines[-1]).strip():
         lines.pop()
     if not lines:
         return
 
-    inner = max(cells(line) for line in lines) + PADDING * 2
-    rule = "─" * inner
-    lead = " " * indent
+    table = table_lines(lines)
+    logo = logo_lines()
+    logo_width = max(cells(line) for line in logo)
+    left_width = 1 + logo_width + GAP
 
-    # The first line is deliberately empty: fastfetch puts a multi-line module's
-    # first line at the logo's column and every following line at column 0, so
-    # letting it place anything would offset the frame by a column the script
-    # cannot measure. With an empty first line the whole frame is drawn at INDENT.
-    out = [""]
-    out.append(lead + FRAME + "╭" + rule + "╮" + RESET)
-    for line in lines:
-        gap = " " * (inner - PADDING - cells(line))
-        out.append(lead + FRAME + "│" + RESET + " " * PADDING + line + gap + FRAME + "│" + RESET)
-    out.append(lead + FRAME + "╰" + rule + "╯" + RESET)
-    print("\n".join(out))
+    for row in range(max(len(table), len(logo) + LOGO_TOP)):
+        index = row - LOGO_TOP
+        if 0 <= index < len(logo):
+            left = " " + logo[index] + " " * (logo_width - cells(logo[index]) + GAP)
+        else:
+            left = " " * left_width
+        right = table[row] if row < len(table) else ""
+        print(left + right)
 
 
 if __name__ == "__main__":

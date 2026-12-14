@@ -3,9 +3,9 @@
 ---------------------
 
 -- Set programs that you use
-local terminal = "kitty"
-local fileManager = "nautilus"
-local menu = "noctalia msg panel-toggle launcher"
+local terminal = "ghostty"
+local fileManager = "luciole"
+local menu = "vicinae toggle"
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
@@ -14,7 +14,7 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 closeWindowBind:set_enabled(true)
 -- quake-style drop-down terminal on the `~` key (kitten quick-access-terminal)
-hl.bind(mainMod .. "+ GRAVE", hl.dsp.exec_cmd("kitten quick-access-terminal --detach"))
+hl.bind(mainMod .. "+ GRAVE", hl.dsp.exec_cmd("ghostty +toggle-quick-terminal"))
 hl.bind(
 	mainMod .. " + M",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
@@ -87,7 +87,9 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
-hl.bind("Print", hl.dsp.exec_cmd('geom=$(slurp) || exit 0; grim -g "$geom" - | satty --filename -'))
+hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind("ALT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("noctalia msg screenshot-window"))
 
 local ws_layouts = {}
 

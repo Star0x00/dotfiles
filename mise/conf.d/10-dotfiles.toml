@@ -9,6 +9,16 @@
 "~/.config/fontconfig/fonts.conf" = "~/dotfiles/fontconfig/fonts.conf"
 "~/.config/ghostty/config" = "~/dotfiles/ghostty/config"
 "~/.config/ghostty/gtk.css" = "~/dotfiles/ghostty/gtk.css"
+
+# herdr: the app writes settings and personal layouts live, so symlink the
+# authored files instead of copying them.
+"~/.config/herdr-core/config.toml" = { source = "~/dotfiles/herdr/core/config.toml", mode = "symlink" }
+"~/.config/herdr-app/settings.json" = { source = "~/dotfiles/herdr/app/settings.json", mode = "symlink" }
+"~/.config/herdr-app/themes/ayu-day.json" = { source = "~/dotfiles/herdr/app/themes/ayu-day.json", mode = "symlink" }
+"~/.config/herdr-app/themes/ayu-dark.json" = { source = "~/dotfiles/herdr/app/themes/ayu-dark.json", mode = "symlink" }
+"~/.config/herdr-app/layouts/terminals-ayu.json" = { source = "~/dotfiles/herdr/app/layouts/terminals-ayu.json", mode = "symlink" }
+"~/.config/herdr-app/mods/terminals-bar-ayu" = { source = "~/dotfiles/herdr/app/mods/terminals-bar-ayu", mode = "symlink" }
+"~/.config/herdr-app/mods/terminals-pane-ayu" = { source = "~/dotfiles/herdr/app/mods/terminals-pane-ayu", mode = "symlink" }
 "~/.config/hypr" = "~/dotfiles/hypr"
 "~/.config/fastfetch" = "~/dotfiles/fastfetch"
 "~/.config/jj/config.toml" = "~/dotfiles/jj/config.toml"
@@ -33,6 +43,7 @@
 "~/.local/bin/nvim" = { source = "~/dotfiles/toolbox/bin/nvim", mode = "symlink" }
 "~/.local/share/applications/emacs-toolbox.desktop" = { source = "~/dotfiles/toolbox/desktop/emacs-toolbox.desktop", mode = "symlink" }
 "~/.local/share/applications/gram-toolbox.desktop" = { source = "~/dotfiles/toolbox/desktop/gram-toolbox.desktop", mode = "symlink" }
+"~/.local/share/applications/obsidian-toolbox.desktop" = { source = "~/dotfiles/toolbox/desktop/obsidian-toolbox.desktop", mode = "symlink" }
 # emacs: config lives at ~/.config/emacs (Emacs 27+ XDG default).
 # emacs: config lives at ~/.config/emacs (Emacs 27+ XDG default).
 # Only the files we author are linked in, one by one: Emacs writes runtime

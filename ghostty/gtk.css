@@ -1,26 +1,59 @@
 /* Ghostty GTK chrome.
  *
- * Loaded via `gtk-custom-css`. The tab strip is never shown
- * (`window-show-tab-bar = never`, see ghostty/config), so the only chrome
- * styled here is the tab overview and the dialogs.
+ * Loaded via `gtk-custom-css`. Ghostty adds this stylesheet at the same
+ * priority as the user's ~/.config/gtk-4.0/gtk.css but after it, so it wins.
  *
  * Colours come from Ghostty's own theme variables (--ghostty-bg/--ghostty-fg),
- * which follow `theme = light:…,dark:…`. The libadwaita variables
- * (--overview-bg-color, …) are deliberately avoided: Noctalia's user
- * stylesheet (~/.config/gtk-4.0/noctalia.css) pins them at user priority, so
- * they would override Ghostty's values and freeze the overview on one palette.
+ * which follow `theme = light:…,dark:…` and are refreshed whenever the
+ * desktop light/dark scheme changes.
+ *
+ * The libadwaita variables below are re-pointed at Ghostty's theme because
+ * Noctalia's user stylesheet (~/.config/gtk-4.0/noctalia.css) pins them at
+ * user priority, and GTK reads that file once at startup. After a light/dark
+ * switch they hold the previous palette, so the tab bar (plus dialogs and the
+ * overview) kept the old colours while the terminals had already flipped.
  */
 
-/* Tab overview (ctrl+shift+o). */
-taboverview > .overview {
-    background-color: var(--ghostty-bg, var(--window-bg-color));
-    color: var(--ghostty-fg, var(--window-fg-color));
+:root {
+    --window-bg-color: var(--ghostty-bg, @window_bg_color);
+    --window-fg-color: var(--ghostty-fg, @window_fg_color);
+    --view-bg-color: var(--ghostty-bg, @view_bg_color);
+    --view-fg-color: var(--ghostty-fg, @view_fg_color);
+    --headerbar-bg-color: var(--ghostty-bg, @headerbar_bg_color);
+    --headerbar-fg-color: var(--ghostty-fg, @headerbar_fg_color);
+    --headerbar-backdrop-color: oklab(from var(--headerbar-bg-color)
+            calc(l * 0.9) a b / alpha);
+    --overview-bg-color: var(--ghostty-bg, @overview_bg_color);
+    --overview-fg-color: var(--ghostty-fg, @overview_fg_color);
+    --popover-bg-color: var(--ghostty-bg, @popover_bg_color);
+    --popover-fg-color: var(--ghostty-fg, @popover_fg_color);
 }
 
-/* Tab overview header bar (search button + "N Tabs" title). Painted with
- * Ghostty's own colours: left to the GTK theme it borrows the desktop
- * palette, so whenever the desktop is on its light variant the strip turns
- * near-white above the dark overview. */
+/* Slimmer tab strip: libadwaita's default (6px padding + 34px tall tabs)
+ * wastes vertical space in an undecorated window. */
+tabbar tabbox {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    min-height: 0;
+}
+
+tabbar tab {
+    min-height: 24px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+/* No divider line under the tab strip: the window is undecorated, so the
+ * raised top bar's shadow only draws a stray line above the terminal. */
+toolbarview > .top-bar.raised,
+toolbarview > .top-bar.raised.border,
+toolbarview > .bottom-bar.raised,
+toolbarview > .bottom-bar.raised.border {
+    box-shadow: none;
+}
+
+/* Tab overview header bar (search button + "N Tabs" title): let it blend into
+ * the overview instead of drawing its own strip. */
 taboverview > .overview headerbar {
     background-color: var(--ghostty-bg, var(--window-bg-color));
     color: var(--ghostty-fg, var(--window-fg-color));
